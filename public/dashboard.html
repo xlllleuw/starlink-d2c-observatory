@@ -54,7 +54,12 @@
     <div id="map-toast" class="map-toast" role="status"></div>
   </section>
   <aside class="right-panel">
-    <div class="detail-tabs"><button class="active" data-detail="satellite">Satellite</button><button data-detail="country">Countries &amp; spectrum</button><button data-detail="tac">TAC</button></div>
+    <div class="detail-tabs" role="group" aria-label="Details">
+      <button type="button" class="active" data-detail="satellite" aria-pressed="true">Satellite</button>
+      <button type="button" data-detail="country" aria-pressed="false">Countries &amp; spectrum</button>
+      <button type="button" data-detail="sib" aria-pressed="false">SIB Templates</button>
+      <button type="button" data-detail="tac" aria-pressed="false">TAC</button>
+    </div>
     <section id="country-browser" class="panel-section countries-section" hidden>
       <div class="section-title"><h2>Countries &amp; spectrum</h2><span class="count-chip" id="countries-count">—</span></div>
       <div class="country-search"><span>⌕</span><input id="country-search" aria-label="Search countries, operators or bands" placeholder="Country, operator or band"></div>
@@ -62,12 +67,25 @@
       <div class="country-status-legend" aria-label="Country service status colors"><span><i class="status-dot available"></i>Commercial</span><span><i class="status-dot trial"></i>Testing</span><span><i class="status-dot emergency"></i>Emergency</span></div>
     </section>
     <div id="detail-content" class="detail-content"><div class="empty-state">Loading satellite details…</div></div>
+    <section id="sib-panel" class="sib-panel" aria-label="System information block comparison" hidden>
+      <div class="sib-blocks" role="group" aria-label="System information block">
+        <button type="button" data-sib-block="SIB1" aria-pressed="true">SIB1</button>
+        <button type="button" data-sib-block="SIB2" aria-pressed="false">SIB2</button>
+        <button type="button" data-sib-block="SIB3" aria-pressed="false">SIB3</button>
+      </div>
+      <div class="sib-table-scroll" role="region" aria-label="SIB comparison table" tabindex="0">
+        <table class="sib-table">
+          <colgroup><col class="sib-parameter-col"><col><col></colgroup>
+          <thead><tr><th scope="col">Parameter</th><th scope="col">United States</th><th scope="col">New Zealand</th></tr></thead>
+        </table>
+      </div>
+    </section>
     <section class="candidates-panel"><div class="section-title"><h2>Visible satellites</h2><span class="muted">BY ELEVATION</span></div><div id="candidate-list" class="candidate-list"></div></section>
     <div class="source-status"><span id="source-dot" class="tiny-dot"></span><div><b id="orbit-source">Connecting to the ephemeris source</b><small id="orbit-freshness">Checking orbital epochs…</small></div><button id="refresh-orbits" class="icon-button" aria-label="Refresh ephemerides">↻</button></div>
   </aside>
 </main>
 <main id="news-page" class="news-page" hidden>
-  <div class="news-heading"><div><span class="eyebrow">SELECTED RESEARCH</span><h1>Starlink D2C Research<span>Selected studies on direct-to-cell satellite networks.</span></h1></div><button id="refresh-news" class="outline-button">↻ Refresh research</button></div>
+  <div class="news-heading"><div><span class="eyebrow">SELECTED RESEARCH</span><h1>Starlink D2C Research<span>Selected studies on direct-to-cell satellite networks.</span></h1></div></div>
   <div class="news-toolbar"><input id="news-search" placeholder="Title, topic or publication" aria-label="Search research"></div>
   <p id="news-status" class="news-status">Fetching the latest updates…</p><div id="news-grid" class="news-grid"></div>
 </main>

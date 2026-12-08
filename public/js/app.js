@@ -4,6 +4,7 @@ import { loadTacModel, tacCenter, nearestTac, tacBoundary, tacNeighbors, nearbyT
 import { parseObserverCoordinates } from './coordinates.js';
 import { createBasemapController } from './basemaps.js';
 import { renderSpectrumPairs, spectrumBands } from './spectrum.js';
+import { setupSibPanel } from './sib-profiles.js';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,7 +29,27 @@ function serviceBadge(status) {const key=Object.hasOwn(statusText,status)?status
 function renderOperator(operator) {
   return `<article class="operator-card"><div class="operator-title"><span>${esc(operator.name)}</span><span class="tag gray-tag">${esc(spectrumBands(operator))}</span></div><div class="operator-service">${serviceBadge(operator.serviceStatus)}</div>${renderSpectrumPairs(operator)}<div class="frequency-row"><span>PLMN</span><b>${esc(operator.plmn||'—')}</b></div></article>`;
 }
-function setDetail(type) {state.detail=type;$('country-browser').hidden=type!=='country';document.querySelector('.candidates-panel').hidden=type!=='satellite';document.querySelectorAll('[data-detail]').forEach(b=>b.classList.toggle('active',b.dataset.detail===type));renderDetail();}
+function setDetail(type) {
+  const showSib = type === 'sib';
+  const widthChanged = showSib !== (state.detail === 'sib');
+  const mapPage = $('map-page');
+  state.detail = type;
+  mapPage.classList.toggle('sib-open', showSib);
+  $('country-browser').hidden = type !== 'country';
+  $('detail-content').hidden = showSib;
+  $('sib-panel').hidden = !showSib;
+  document.querySelector('.candidates-panel').hidden = type !== 'satellite';
+  for (const button of document.querySelectorAll('[data-detail]')) {
+    const selected = button.dataset.detail === type;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+  renderDetail();
+  if (widthChanged && viewer && !mapPage.hidden) {
+    viewer.resize();
+    viewer.scene.requestRender();
+  }
+}
 function setPage(page) {document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('map-page').hidden=page!=='map';$('news-page').hidden=page!=='news';if(page==='map'&&viewer){viewer.resize();viewer.scene.requestRender();}if(page==='news')renderNews();}
 
 function renderCountryList() {
@@ -111,7 +132,7 @@ function renderDetail() {
     const entry=state.countryTacs[c.id];
     const gridSummary=entry?`<div class="country-grid-summary">TAC cells · <strong>${entry.count.toLocaleString('en-US')}</strong><button class="text-button" id="fit-country" style="display:block;margin-top:8px">Show full country ↗</button></div>`:'';
     $('detail-content').innerHTML=`<div class="object-eyebrow">COUNTRY & SPECTRUM / ${c.id}</div><div class="object-heading"><h2>${esc(c.name)}</h2>${serviceBadge(c.status)}</div>${c.operators.map(renderOperator).join('')}${gridSummary}`;
-  } else {
+  } else if (state.detail === 'tac') {
     const id=state.tacId;
     if(id==null){$('detail-content').innerHTML='<div class="empty-state">This location is outside the model latitude band.<br>Select a location between approximately 70° S and 70° N.</div>';return;}
     const center=tacCenter(id);
@@ -287,21 +308,20 @@ function renderNews() {
   const items=state.news.filter(item=>item.type==='research'&&item.thesisReference&&(!q||`${item.title} ${item.summary} ${item.source} ${item.operatorTags?.join(' ')}`.toLowerCase().includes(q))).sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))||(a.featuredRank??999)-(b.featuredRank??999));
   $('news-grid').innerHTML=items.length?items.map(item=>`<article class="news-card"><div class="news-card-top"><span class="${item.type==='research'?'amber':'cyan'}">${typeText[item.type]||'Updates'}</span><time datetime="${esc(item.publishedAt)}">${esc(item.publishedAt?.slice(0,10)||'Date unknown')}</time></div><h2><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${esc(item.title)}</a></h2>${item.topic?`<div class="research-topic">${esc(item.topic)}</div>`:''}<p>${esc(item.summary||'Read the original source for full details.')}</p><div class="news-card-bottom"><span>${esc(item.source)}</span><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">Read source ↗</a></div></article>`).join(''):'<div class="empty-state">No research matches your search. Try another term.</div>';
 }
-async function refreshNews(manual=false) {
-  $('refresh-news').disabled=true;
-  if(manual)$('news-status').textContent='Loading selected research…';
+async function refreshNews() {
+  let data;
   try {
-    const data=await json('/api/news',10000);
-    state.news=(data.items||[]).filter(item=>item.type==='research'&&item.thesisReference);
+    data=await json('/data/news.json',10000);
   } catch {
-    const data=await json('/data/news.json');
-    state.news=(data.items||[]).filter(item=>item.type==='research'&&item.thesisReference);
-  } finally {$('refresh-news').disabled=false;}
+    data=await json('/api/news');
+  }
+  state.news=(data.items||[]).filter(item=>item.type==='research'&&item.thesisReference);
   $('news-status').textContent=`${state.news.length} selected studies`;
   renderNews();
 }
 
 function setupEvents() {
+  setupSibPanel($('sib-panel'));
   document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
   document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>setDetail(b.dataset.detail)));
   document.body.addEventListener('click',event=>{
@@ -335,7 +355,7 @@ function setupEvents() {
   $('zoom-out').addEventListener('click',()=>{viewer.camera.zoomOut(viewer.camera.positionCartographic.height*.5);viewer.scene.requestRender();});
   $('reset-view').addEventListener('click',()=>globalView());$('location-focus').addEventListener('click',()=>{if(viewer){viewer.scene.completeMorph();viewer.camera.flyTo({destination:C.Cartesian3.fromDegrees(state.lon,state.lat,120000),duration:1.4});}});
   $('location-form').addEventListener('submit',event=>{event.preventDefault();try{const point=parseObserverCoordinates($('observer-lat').value,$('observer-lon').value);if(!viewer){toast('The map is still loading. Apply the coordinates when it is ready.');return;}setObserver(point.lat,point.lon,'Custom coordinates');viewer.scene.completeMorph();viewer.camera.flyTo({destination:C.Cartesian3.fromDegrees(point.lon,point.lat,120000),duration:1.4});toast(`Observer updated: ${formatCoords(point.lat,point.lon,4)}`);}catch(error){$('coordinate-error').textContent=error.message;$('coordinate-error').hidden=false;}});
-  $('refresh-orbits').addEventListener('click',()=>refreshOrbits(true));$('refresh-news').addEventListener('click',()=>refreshNews(true));
+  $('refresh-orbits').addEventListener('click',()=>refreshOrbits(true));
   $('about-button').addEventListener('click',()=>$('about-dialog').showModal());$('close-about').addEventListener('click',()=>$('about-dialog').close());
   $('about-dialog').addEventListener('click',event=>{if(event.target===$('about-dialog')){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();}});
 }
@@ -358,7 +378,6 @@ async function init() {
     const startSnapshot=await json('/data/orbits.json');installOrbits(startSnapshot);$('globe-loading').hidden=true;
     addCountries().catch(e=>{console.warn(e);toast('The country layer could not load. Spectrum records are still available.');});
     loadTacModel().then(()=>{state.tacReady=true;refreshTac();if(state.detail==='tac')renderDetail();}).catch(e=>{console.warn(e);$('layer-tac').checked=false;toast('TAC boundaries could not load. Center lookup is still available.');});
-    json('/data/news.json').then(data=>{state.news=data.items;renderNews();}).catch(console.warn);
     refreshOrbits();refreshNews();setInterval(refreshOrbits,7200000);setInterval(refreshNews,900000);
     window.addEventListener('resize',()=>{viewer.resize();viewer.scene.requestRender();});
     window.DTC_DEMO={state,viewer,selectCountry,selectSatellite,selectTac,setObserver,setView};

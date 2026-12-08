@@ -14,6 +14,7 @@ An interactive research platform for exploring Starlink Direct-to-Cell satellite
 | Live&nbsp;Sky&nbsp;View | View satellites above the selected location's horizon. Click a dot for satellite details. The plot stays empty until a location is selected. |
 | TAC&nbsp;Model | Search a TAC ID or select a country to view its model grid. Click the selected country again to hide all TAC cells. This is a research model, not confirmed live beam coverage. |
 | Countries&nbsp;&amp;&nbsp;Spectrum | Search countries, operators, or bands to view service stages, frequency pairs, LTE bands, and PLMNs. |
+| SIB&nbsp;Templates | Compare SIB1, SIB2, and SIB3 broadcast fields from the United States and New Zealand samples. |
 | Opensignal&nbsp;D2D | The observed-grid layer is enabled by default and can be toggled in 2D or 3D. The dated snapshot includes all reported D2D networks; operator identities and live coverage are unavailable. |
 | Research | Browse selected studies by publication date, search by keyword, and open original sources. |
 

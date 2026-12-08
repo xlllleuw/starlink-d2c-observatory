@@ -5,6 +5,24 @@
   "checkedAt": "2026-11-17",
   "items": [
     {
+      "id": "thesis-baude2026beamreconfigurations",
+      "title": "An In-Depth Look at Satellite Beam Reconfigurations: Insights from Starlink Direct-to-Cell Measurements",
+      "url": "https://arxiv.org/abs/2612.00709v1",
+      "publishedAt": "2026-12-01",
+      "datePrecision": "day",
+      "type": "research",
+      "summary": "Uses Starlink DTC field measurements to examine how 15-second beam reconfigurations interact with LTE handovers, documenting abrupt cell changes and radio link failures.",
+      "source": "arXiv · Preprint",
+      "topic": "Beam reconfiguration and handovers",
+      "countryIds": [],
+      "operatorTags": [],
+      "thesisReference": "baude2026beamreconfigurations",
+      "featuredRank": 12,
+      "publicationDateBasis": "arxiv-v1",
+      "publicationDateSource": "https://arxiv.org/abs/2612.00709v1",
+      "publicationDateCheckedAt": "2026-12-08"
+    },
+    {
       "id": "thesis-chen2026analysiseffectdopplerdirecttocell",
       "title": "Analysis of the Effect of Doppler on Direct-to-Cell: Real-World Performance and Proposed Improvements",
       "url": "https://arxiv.org/abs/2611.11065",
