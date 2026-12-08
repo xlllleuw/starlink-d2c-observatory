@@ -8,7 +8,7 @@ export function createBasemapController(C, viewer, {onError=()=>{},onChange=()=>
     if (layers.has(id)) return layers.get(id);
     const provider = new C.OpenStreetMapImageryProvider({
           url:'https://tile.openstreetmap.org/',maximumLevel:19,
-          credit:new C.Credit('<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',true),
+          credit:new C.Credit('<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>',true),
         });
     const layer=viewer.imageryLayers.addImageryProvider(provider);
     layer.show=false;

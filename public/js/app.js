@@ -143,7 +143,7 @@ function renderDetail() {
 async function createGlobe() {
   C=window.Cesium;C.Ion.defaultAccessToken='';
   colors.cyan=C.Color.fromCssColorString('#63e7ef');colors.purple=C.Color.fromCssColorString('#bd8aff');colors.amber=C.Color.fromCssColorString('#e8b96b');
-  viewer=new C.Viewer('globe',{animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,baseLayer:false,skyBox:false,skyAtmosphere:new C.SkyAtmosphere(),requestRenderMode:true,maximumRenderTimeChange:Infinity,contextOptions:{webgl:{alpha:true,antialias:true}},shouldAnimate:false,orderIndependentTranslucency:false});
+  viewer=new C.Viewer('globe',{animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,creditContainer:$('map-bottom'),baseLayer:false,skyBox:false,skyAtmosphere:new C.SkyAtmosphere(),requestRenderMode:true,maximumRenderTimeChange:Infinity,contextOptions:{webgl:{alpha:true,antialias:true}},shouldAnimate:false,orderIndependentTranslucency:false});
   viewer.scene.backgroundColor=C.Color.TRANSPARENT;viewer.scene.globe.baseColor=C.Color.fromCssColorString('#162d3c');viewer.scene.globe.enableLighting=false;viewer.scene.globe.showGroundAtmosphere=false;
   viewer.scene.skyAtmosphere.brightnessShift=-0.45;viewer.scene.skyAtmosphere.saturationShift=-0.5;
   viewer.scene.fog.enabled=false;if(viewer.scene.sun)viewer.scene.sun.show=false;if(viewer.scene.moon)viewer.scene.moon.show=false;
@@ -179,7 +179,6 @@ function setView(mode) {
   const height=Math.max(80000,Math.min(25000000,viewer.camera.positionCartographic.height));
   const remove=viewer.scene.morphComplete.addEventListener(()=>{remove();viewer.camera.setView({destination:C.Cartesian3.fromDegrees(center.lon,center.lat,height)});viewer.scene.requestRender();});
   if(mode==='2d')viewer.scene.morphTo2D(.8);else viewer.scene.morphTo3D(.8);
-  $('map-mode-label').textContent=mode==='2d'?'2D · Geographic projection':'3D · WGS84';
 }
 async function addCountries() {
   const [geo,detailed]=await Promise.all([json('/data/world.geojson'),json('/data/country-boundaries.geojson')]);

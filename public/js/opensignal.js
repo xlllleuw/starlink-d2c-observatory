@@ -34,7 +34,6 @@ export function createD2DProvider(C, data) {
   return {
     tileWidth:256,tileHeight:256,minimumLevel:0,maximumLevel:14,
     tilingScheme:scheme,rectangle:scheme.rectangle,errorEvent:new C.Event(),
-    credit:new C.Credit('<a href="https://d2d.opensignal.com/" target="_blank" rel="noopener">D2D observations © Opensignal</a>',true),
     hasAlphaChannel:true,getTileCredits(){return undefined;},pickFeatures(){return undefined;},
     requestImage(x,y,level){
       const tile=scheme.tileXYToRectangle(x,y,level),deg=C.Math.toDegrees;
