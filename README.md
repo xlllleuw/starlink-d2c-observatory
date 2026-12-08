@@ -9,9 +9,9 @@ An interactive research platform for exploring Starlink Direct-to-Cell satellite
 | Feature | Usage |
 | --- | --- |
 | 2D&nbsp;/&nbsp;3D&nbsp;Map | Switch views, rotate, and zoom to explore the constellation. Blue dots indicate 43° orbits; purple dots indicate 53° orbits. |
-| Satellite&nbsp;Tracking | Click a satellite to display its orbit and parameters; click it again to deselect. Positions are updated every second using SGP4. |
+| Satellite&nbsp;Tracking | Click a satellite to display its orbit and parameters. Click again to deselect. Red up and blue down arrows show elevation trends. Positions update every second using SGP4. |
 | Observer&nbsp;Location | Enter coordinates or select a location on the globe. Click the Observer marker again to clear it and its local TAC grid without switching off the TAC layer. |
-| Live&nbsp;Sky&nbsp;View | View satellites above the selected location's horizon. Click a dot for satellite details. The plot stays empty until a location is selected. |
+| Live&nbsp;Sky&nbsp;View | View satellites above the selected location's horizon. Select a satellite to show its path across the sky. |
 | TAC&nbsp;Model | Search a TAC ID or select a country to view its model grid. Click the selected country again to hide all TAC cells. This is a research model, not confirmed live beam coverage. |
 | Countries&nbsp;&amp;&nbsp;Spectrum | Search countries, operators, or bands to view service stages, frequency pairs, LTE bands, and PLMNs. |
 | SIB&nbsp;Templates | Compare SIB1, SIB2, and SIB3 broadcast fields from the United States and New Zealand samples. |

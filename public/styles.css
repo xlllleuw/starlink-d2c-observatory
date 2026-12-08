@@ -4,6 +4,18 @@
 .detail-content{flex:0 0 auto}
 .candidates-panel{flex:1 0 auto}
 .candidate-row{padding:8px 0}
+.candidate-name { white-space: nowrap; }
+.elevation-trend {
+  display: inline-block;
+  width: 9px;
+  height: 12px;
+  margin-inline-start: 5px;
+  vertical-align: -2px;
+  background-color: currentColor;
+  clip-path: polygon(50% 0, 94% 40%, 60% 40%, 60% 100%, 40% 100%, 40% 40%, 6% 40%);
+}
+.elevation-trend.rising { color: #ff707c; }
+.elevation-trend.falling { color: #74b4ff; transform: rotate(180deg); }
 .cesium-viewer-bottom{bottom:69px!important}
 /* Observer coordinate entry. */
 .coordinate-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -143,6 +155,14 @@
 .sky-section{margin-top:18px;padding-top:16px;padding-bottom:10px}
 #sky-view{display:block;width:100%;max-width:240px;margin:0 auto;aspect-ratio:1;overflow:visible}
 .sky-grid{fill:none;stroke:#2c4858;stroke-width:1}.sky-grid path{stroke-dasharray:3 5}
+.sky-pass {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
 .sky-labels{fill:#8ba4b5;font-size:9px;text-anchor:middle;font-family:var(--display)}
 .sky-labels text:nth-child(-n+4){fill:#c5dce7;font-size:11px}
 .sky-hit{fill:transparent}.sky-dot{fill:currentColor;stroke:#102a3c;stroke-width:1}

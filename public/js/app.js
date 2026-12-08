@@ -105,7 +105,7 @@ function fitCountry(id) {
 }
 function selectSatellite(id,fly=false) {
   const sat=state.satellites.find(x=>x.noradId===Number(id));if(!sat)return;
-  if(!fly&&state.selectedSat===sat.noradId){
+  if(!fly&&state.selectedSat===sat.noradId&&state.orbitRequested){
     state.selectedSat=null;state.satelliteSelectionCleared=true;state.orbitRequested=false;lastOrbitAt=0;
     if(orbitEntity){viewer.entities.remove(orbitEntity);orbitEntity=null;}
     satelliteLabel.show=false;updatePositions();return;
@@ -249,13 +249,45 @@ function installOrbits(data) {
   state.satellites=data.satellites.map(s=>{
     try{const satrec=window.satellite.twoline2satrec(s.line1,s.line2);return {...s,satrec,point:pointCollection.add({id:{kind:'satellite',noradId:s.noradId},position:new C.Cartesian3(),pixelSize:3.8,color:satelliteColor(satrec).withAlpha(.8),outlineColor:C.Color.fromCssColorString('#102a3c'),outlineWidth:1,scaleByDistance:new C.NearFarScalar(1e6,1.25,3e7,.8)})};}catch{return null;}
   }).filter(Boolean);
-  state.selectedSat=state.satellites.some(s=>s.noradId===state.selectedSat)?state.selectedSat:null;
+  if (!state.satellites.some(sat => sat.noradId === state.selectedSat)) {
+    state.selectedSat = null;
+    state.orbitRequested = false;
+  }
   $('satellite-total').textContent=state.satellites.length;
   $('orbit-source').textContent=data.mirrored?'CelesTrak · Daily mirror':data.cached?'CelesTrak · Cached':'CelesTrak · Orbit catalog';
   $('orbit-source').title=data.source;
   $('orbit-freshness').textContent=`Latest epoch ${utc(data.epochMax).slice(5)}${data.staleCount?` · ${data.staleCount} older records`:''}`;
   $('source-dot').style.background=data.staleCount?'#dcb46b':'#63e7ef';
   lastOrbitAt=0;updatePositions();
+}
+function renderCandidates(visible, observer, now) {
+  const satellite = window.satellite;
+  const nextTime = new Date(now.getTime() + 1000);
+  const nextGmst = satellite.gstime(nextTime);
+  const content = visible.slice(0, 5).map((sat, index) => {
+    const { elevation } = sat.geo;
+    const nextPosition = satellite.propagate(sat.satrec, nextTime)?.position;
+    let trend = '';
+    if (nextPosition) {
+      const nextEcf = satellite.eciToEcf(nextPosition, nextGmst);
+      const nextElevation = satellite.ecfToLookAngles(observer, nextEcf).elevation * 180 / Math.PI;
+      if (nextElevation > elevation) {
+        trend = '<span class="elevation-trend rising" role="img" aria-label="Elevation rising" title="Elevation rising"></span>';
+      } else if (nextElevation < elevation) {
+        trend = '<span class="elevation-trend falling" role="img" aria-label="Elevation falling" title="Elevation falling"></span>';
+      }
+    }
+    return `<button type="button" class="candidate-row${sat.noradId === state.selectedSat ? ' active' : ''}" data-satellite="${sat.noradId}">
+      <span class="rank">0${index + 1}</span>
+      <span class="candidate-name">${esc(shortName(sat.name))}${trend}</span>
+      <span class="elevation-track"><i style="width:${Math.max(1, elevation / 90 * 100)}%"></i></span>
+      <span class="elevation">${elevation.toFixed(1)}°</span>
+    </button>`;
+  }).join('') || '<div class="empty-state">No satellites above the horizon. Select an observer location to view visibility.</div>';
+  if (content !== lastCandidates) {
+    $('candidate-list').innerHTML = content;
+    lastCandidates = content;
+  }
 }
 function updatePositions() {
   if(!viewer||!state.satellites.length)return;
@@ -274,14 +306,14 @@ function updatePositions() {
   }
   if(!state.observerSelected)visible.length=0;
   visible.sort((a,b)=>b.geo.elevation-a.geo.elevation);
-  if(state.selectedSat&&!state.satellites.find(s=>s.noradId===state.selectedSat)?.geo){state.selectedSat=null;lastOrbitAt=0;if(orbitEntity){viewer.entities.remove(orbitEntity);orbitEntity=null;}satelliteLabel.show=false;}
+  if(state.selectedSat&&!state.satellites.find(s=>s.noradId===state.selectedSat)?.geo){state.selectedSat=null;state.orbitRequested=false;lastOrbitAt=0;if(orbitEntity){viewer.entities.remove(orbitEntity);orbitEntity=null;}satelliteLabel.show=false;}
   if(!state.satelliteSelectionCleared&&!state.selectedSat&&visible.length)state.selectedSat=visible[0].noradId;
   if(!state.satelliteSelectionCleared&&!state.selectedSat)state.selectedSat=state.satellites.find(s=>s.geo)?.noradId;
-  renderSky(state.satellites,state.observerSelected,state.selectedSat);
+  const passContext = state.orbitRequested ? { observer, time: now.getTime(), satellite } : null;
+  renderSky(state.satellites, state.observerSelected, state.selectedSat, passContext);
   $('visible-total').textContent=state.observerSelected?visible.length:'—';$('high-total').textContent=state.observerSelected?visible.filter(s=>s.geo.elevation>=25).length:'—';
   $('bottom-status').textContent=`Live orbit propagation${invalid?` · ${invalid} without a valid current position`:''}`;
-  const candidates=visible.slice(0,5);const content=candidates.map((s,i)=>`<button class="candidate-row${s.noradId===state.selectedSat?' active':''}" data-satellite="${s.noradId}"><span class="rank">0${i+1}</span><span class="candidate-name">${esc(shortName(s.name))}</span><span class="elevation-track"><i style="width:${Math.max(1,s.geo.elevation/90*100)}%"></i></span><span class="elevation">${s.geo.elevation.toFixed(1)}°</span></button>`).join('')||'<div class="empty-state">No satellites above the horizon. Select an observer location to view visibility.</div>';
-  if(content!==lastCandidates){$('candidate-list').innerHTML=content;lastCandidates=content;}
+  renderCandidates(visible, observer, now);
   const selected=state.satellites.find(s=>s.noradId===state.selectedSat);
   if(selected?.geo){satelliteLabel.position=selected.point.position;satelliteLabel.label.text=shortName(selected.name);satelliteLabel.show=$('layer-satellites').checked;
     if(state.orbitRequested&&Date.now()-lastOrbitAt>60000)drawOrbit(selected,now);
