@@ -21,9 +21,8 @@
 <main id="map-page" class="workspace">
   <aside class="left-panel">
     <div class="search-box"><span>⌕</span><input id="global-search" aria-label="Search satellites or TACs" placeholder="Satellite or TAC ID"><kbd>↵</kbd></div>
-    <div class="search-hint">Satellite name or NORAD · TAC 55647</div>
     <section class="panel-section location-section">
-      <div class="section-title"><h2>Observer location</h2><span class="muted">WGS84</span></div>
+      <div class="section-title"><h2>Observer location</h2></div>
       <form id="location-form" novalidate>
         <div class="coordinate-fields">
           <label for="observer-lat">Latitude <span>LAT</span><input id="observer-lat" name="latitude" type="number" inputmode="decimal" step="any" min="-90" max="90" placeholder="Latitude" required aria-label="Observer latitude"></label>
@@ -42,7 +41,6 @@
       </section>
 
     <section class="panel-section sky-section" aria-label="Real-time sky view"><div class="section-title"><h2>Sky view</h2><span class="muted">LIVE</span></div><svg id="sky-view" viewBox="0 0 240 240" role="group" aria-label="Satellite sky plot: north up, east right"></svg><p id="sky-status">Select an observer location</p></section>
-    <div class="panel-footer"><span class="tiny-dot"></span> Orbital positions update live <span class="footer-arrow">↗</span></div>
   </aside>
   <section class="map-center" aria-label="Live DTC satellite globe">
     <div id="globe"></div>
@@ -85,9 +83,9 @@
   </aside>
 </main>
 <main id="news-page" class="news-page" hidden>
-  <div class="news-heading"><div><span class="eyebrow">SELECTED RESEARCH</span><h1>Starlink D2C Research<span>Selected studies on direct-to-cell satellite networks.</span></h1></div></div>
+  <div class="news-heading"><div><span class="eyebrow">SELECTED RESEARCH</span><h1>Starlink D2C Research</h1></div></div>
   <div class="news-toolbar"><input id="news-search" placeholder="Title, topic or publication" aria-label="Search research"></div>
-  <p id="news-status" class="news-status">Fetching the latest updates…</p><div id="news-grid" class="news-grid"></div>
+  <div id="news-grid" class="news-grid"></div>
 </main>
 <footer class="statusbar"><span><i class="tiny-dot"></i> <span id="bottom-status">Live orbital propagation</span></span></footer>
 <dialog id="about-dialog"><button id="close-about" class="dialog-close" aria-label="Close">×</button><span class="eyebrow">ABOUT THIS OBSERVATORY</span><h2>Bring the research onto the globe.</h2><p>Satellite positions are propagated from public TLE data with SGP4 for the current UTC time. The display includes the ephemeris source, epoch and age. Positions update every second; orbital data is cached according to the source's update cycle.</p><p>The TAC layer uses the research's Fibonacci / spherical Voronoi candidate model, spanning approximately 70° north to 70° south. Selecting a country shows every TAC cell intersecting its boundaries, with border cells kept intact. A TAC and PLMN together identify a tracking area; the model is not an operator-published map of live beam boundaries.</p><p>Map imagery is provided by OpenStreetMap contributors. Country boundaries use public-domain Natural Earth data.</p><p>Country spectrum records follow the updated Table 3.5: 31 countries and 34 operator records. Country borders are always visible. Operator cards show service status, paired uplink/downlink frequencies, LTE Band and PLMN. Service colors do not imply that every location can connect at this moment.</p><p>Research is selected from the thesis bibliography.</p><div class="about-links"><a href="/spectrum-review.html">Full evidence review ↗</a><a href="https://celestrak.org/NORAD/elements/" target="_blank" rel="noopener">CelesTrak ↗</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap ↗</a><a href="/data/tac/metadata.json" target="_blank">TAC parameters ↗</a></div></dialog>

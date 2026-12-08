@@ -347,7 +347,6 @@ async function refreshNews() {
     data=await json('/api/news');
   }
   state.news=(data.items||[]).filter(item=>item.type==='research'&&item.thesisReference);
-  $('news-status').textContent=`${state.news.length} selected studies`;
   renderNews();
 }
 
