@@ -64,7 +64,7 @@
       <div id="country-list" class="country-list"></div>
       <div class="country-status-legend" aria-label="Country service status colors"><span><i class="status-dot available"></i>Commercial</span><span><i class="status-dot trial"></i>Testing</span><span><i class="status-dot emergency"></i>Emergency</span></div>
     </section>
-    <div id="detail-content" class="detail-content"><div class="empty-state">Loading satellite details…</div></div>
+    <div id="detail-content" class="detail-content satellite-detail"><div class="empty-state">Loading satellite details…</div></div>
     <section id="sib-panel" class="sib-panel" aria-label="System information block comparison" hidden>
       <div class="sib-blocks" role="group" aria-label="System information block">
         <button type="button" data-sib-block="SIB1" aria-pressed="true">SIB1</button>
@@ -78,7 +78,7 @@
         </table>
       </div>
     </section>
-    <section class="candidates-panel"><div class="section-title"><h2>Visible satellites</h2><span class="muted">BY ELEVATION</span></div><div id="candidate-list" class="candidate-list"></div></section>
+    <section class="candidates-panel"><div class="section-title"><h2>Visible satellites</h2><span class="muted">ELEVATION &gt; 20°</span></div><div id="candidate-list" class="candidate-list"></div></section>
     <div class="source-status"><span id="source-dot" class="tiny-dot"></span><div><b id="orbit-source">Connecting to the ephemeris source</b><small id="orbit-freshness">Checking orbital epochs…</small></div><button id="refresh-orbits" class="icon-button" aria-label="Refresh ephemerides">↻</button></div>
   </aside>
 </main>

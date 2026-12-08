@@ -31,14 +31,17 @@ function renderOperator(operator) {
 }
 function setDetail(type) {
   const showSib = type === 'sib';
+  const showSatellite = type === 'satellite';
   const widthChanged = showSib !== (state.detail === 'sib');
   const mapPage = $('map-page');
+  const detailContent = $('detail-content');
   state.detail = type;
   mapPage.classList.toggle('sib-open', showSib);
   $('country-browser').hidden = type !== 'country';
-  $('detail-content').hidden = showSib;
+  detailContent.hidden = showSib;
+  detailContent.classList.toggle('satellite-detail', showSatellite);
   $('sib-panel').hidden = !showSib;
-  document.querySelector('.candidates-panel').hidden = type !== 'satellite';
+  document.querySelector('.candidates-panel').hidden = !showSatellite;
   for (const button of document.querySelectorAll('[data-detail]')) {
     const selected = button.dataset.detail === type;
     button.classList.toggle('active', selected);
@@ -260,11 +263,15 @@ function installOrbits(data) {
   lastOrbitAt=0;updatePositions();
 }
 function renderCandidates(visible, observer, now) {
+  const minElevation = 20;
   const satellite = window.satellite;
   const nextTime = new Date(now.getTime() + 1000);
   const nextGmst = satellite.gstime(nextTime);
-  const content = visible.slice(0, 5).map((sat, index) => {
+  const emptyMessage = state.observerSelected ? `No satellites above ${minElevation}°.` : 'Select an observer location.';
+  const content = visible.filter(sat => sat.geo.elevation > minElevation).map((sat, index) => {
     const { elevation } = sat.geo;
+    const roundedElevation = elevation.toFixed(1);
+    const elevationLabel = Number(roundedElevation) > minElevation ? `${roundedElevation}°` : `&gt;${minElevation}°`;
     const nextPosition = satellite.propagate(sat.satrec, nextTime)?.position;
     let trend = '';
     if (nextPosition) {
@@ -277,14 +284,19 @@ function renderCandidates(visible, observer, now) {
       }
     }
     return `<button type="button" class="candidate-row${sat.noradId === state.selectedSat ? ' active' : ''}" data-satellite="${sat.noradId}">
-      <span class="rank">0${index + 1}</span>
+      <span class="rank">${String(index + 1).padStart(2, '0')}</span>
       <span class="candidate-name">${esc(shortName(sat.name))}${trend}</span>
       <span class="elevation-track"><i style="width:${Math.max(1, elevation / 90 * 100)}%"></i></span>
-      <span class="elevation">${elevation.toFixed(1)}°</span>
+      <span class="elevation">${elevationLabel}</span>
     </button>`;
-  }).join('') || '<div class="empty-state">No satellites above the horizon. Select an observer location to view visibility.</div>';
+  }).join('') || `<div class="empty-state">${emptyMessage}</div>`;
   if (content !== lastCandidates) {
-    $('candidate-list').innerHTML = content;
+    const list = $('candidate-list');
+    const scrollTop = list.scrollTop;
+    const focusedSatellite = list.querySelector('.candidate-row:focus')?.dataset.satellite;
+    list.innerHTML = content;
+    list.scrollTop = scrollTop;
+    if (focusedSatellite) list.querySelector(`[data-satellite="${focusedSatellite}"]`)?.focus({preventScroll: true});
     lastCandidates = content;
   }
 }
