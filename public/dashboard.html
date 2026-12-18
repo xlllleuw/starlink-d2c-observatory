@@ -16,7 +16,15 @@
 <header class="topbar">
   <a class="brand" href="/" aria-label="Starlink D2C Observatory home"><span class="brand-mark">◉<i></i></span><span class="brand-wordmark">Starlink D2C<span class="brand-subtitle">Observatory</span></span></a>
   <nav class="main-nav" aria-label="Main navigation"><button class="nav-item active" data-page="map"><span>◎</span> Live map</button><button class="nav-item" data-page="news"><span>▤</span> Research <i class="tiny-dot"></i></button></nav>
-  <div class="header-right"><span class="live-badge"><i></i> LIVE</span><div class="clock"><b id="utc-clock">--:--:--</b><span>UTC · <span id="utc-date">—</span></span></div><button id="about-button" class="icon-button" aria-label="About this observatory">ⓘ</button></div>
+  <div class="header-right">
+    <span class="live-badge"><i></i> LIVE</span>
+    <div class="clock"><b id="utc-clock">--:--:--</b><span>UTC · <span id="utc-date">—</span></span></div>
+    <div class="clock utc-countdown" role="timer" aria-label="Seconds until the next UTC mark">
+      <b><span id="countdown-seconds">--</span> <small>s</small></b>
+      <span class="countdown-marks"><span>12</span> / <span>27</span> / <span>42</span> / <span>57</span></span>
+    </div>
+    <button id="about-button" class="icon-button" aria-label="About this observatory">ⓘ</button>
+  </div>
 </header>
 <main id="map-page" class="workspace">
   <aside class="left-panel">

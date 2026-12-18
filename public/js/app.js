@@ -13,7 +13,7 @@ const shortName = name => name.replace(/\s*\[DTC\]\s*/g, '');
 const statusText = { available:'Commercial',commercial:'Commercial',trial:'Trial',announced:'Announced',coming:'Trial / Coming soon',emergency:'Emergency',unknown:'Unknown',filing:'Filing only' };
 const typeText = { news:'News',research:'Selected research' };
 const state = {observerSelected:false,lat:40.4168,lon:-3.7038,locationName:'Madrid, Spain',selectedSat:null,satelliteSelectionCleared:false,orbitRequested:false,countryId:'ESP',tacId:null,tacCountryId:null,basemap:'osm',detail:'satellite',mode:'3d',satellites:[],countries:[],additionalPartners:[],news:[],tacReady:false,orbitData:null,countryTacs:{}};
-let C, viewer, pointCollection, countryLayer, tacLayer, tacOutlines, basemaps, observerEntity, orbitEntity, satelliteLabel, lastOrbitAt=0, toastTimer, tickCount=0, lastCandidates='', lastTacFocus='', countryFeatures=[];
+let C, viewer, pointCollection, countryLayer, tacLayer, tacOutlines, basemaps, observerEntity, orbitEntity, satelliteLabel, lastOrbitAt=0, toastTimer, lastCandidates='', lastTacFocus='', countryFeatures=[];
 const colors = {};
 const renderSky=createSkyView($('sky-view'),$('sky-status'),id=>selectSatellite(id));
 renderSky([],false,null);
@@ -401,7 +401,27 @@ function setupEvents() {
   $('about-button').addEventListener('click',()=>$('about-dialog').showModal());$('close-about').addEventListener('click',()=>$('about-dialog').close());
   $('about-dialog').addEventListener('click',event=>{if(event.target===$('about-dialog')){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();}});
 }
-function clockTick() {const now=new Date();$('utc-clock').textContent=now.toISOString().slice(11,19);$('utc-date').textContent=now.toISOString().slice(0,10);if(!document.hidden&&tickCount++%1===0)updatePositions();}
+const countdownMarks = Array.from(document.querySelectorAll('.countdown-marks span'), element => ({
+  element,
+  second: Number(element.textContent),
+}));
+let clockTimer;
+function clockTick() {
+  clearTimeout(clockTimer);
+  const now = new Date();
+  clockTimer = setTimeout(clockTick, 1000 - now.getUTCMilliseconds());
+  const utcTime = now.toISOString();
+  $('utc-clock').textContent = utcTime.slice(11, 19);
+  $('utc-date').textContent = utcTime.slice(0, 10);
+
+  const second = now.getUTCSeconds();
+  const target = countdownMarks.find(mark => mark.second >= second) ?? countdownMarks[0];
+  const remaining = (target.second - second + 60) % 60;
+  $('countdown-seconds').textContent = String(remaining).padStart(2, '0');
+  for (const mark of countdownMarks) mark.element.classList.toggle('active', mark === target);
+
+  if (!document.hidden) updatePositions();
+}
 async function init() {
   setupEvents();
   for(const id of ['observer-lat','observer-lon'])$(id).addEventListener('input',()=>{
@@ -410,7 +430,8 @@ async function init() {
       $('location-name').textContent='No location selected';renderSky([],false,null);updatePositions();
     }
   });
-  clockTick();setInterval(clockTick,1000);
+  clockTick();
+  document.addEventListener('visibilitychange', clockTick);
   try {
     const deadline=Date.now()+20000;while((!window.Cesium||!window.satellite)&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,50));
     if(!window.Cesium||!window.satellite)throw new Error('Map components failed to load. Check the connection and reload.');
