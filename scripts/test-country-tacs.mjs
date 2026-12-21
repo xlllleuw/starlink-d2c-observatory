@@ -124,6 +124,8 @@ const places = [
   ['ESP', 39.5696, 2.6502, 'Balearic Islands'],
   ['NZL', -43.95, -176.55, 'Chatham Islands'],
   ['SYC', -4.6191, 55.4513, 'Mahe, Seychelles'],
+  ['BWA', -24.6282, 25.9231, 'Gaborone, Botswana'],
+  ['HUN', 47.4979, 19.0402, 'Budapest, Hungary'],
 ];
 for (const [code, lat, lon, name] of places) {
   assert.ok(sets[code].has(tac.nearestTac(lat, lon)), `${name} missing from ${code}`);

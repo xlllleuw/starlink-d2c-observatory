@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-11-17",
-  "checkedAt": "2026-11-17",
+  "asOf": "2026-12-21",
+  "checkedAt": "2026-12-21",
   "countries": [
     {
       "id": "USA",
@@ -3646,6 +3646,190 @@
       "statusSourceUrl": "https://www.mtn.zm/businesssolutions/starlink/"
     },
     {
+      "id": "BWA",
+      "name": "Botswana",
+      "nameEn": "Botswana",
+      "lat": -22.3,
+      "lon": 24.7,
+      "operators": [
+        {
+          "name": "BTC",
+          "uplink": "1955–1960",
+          "downlink": "2145–2150",
+          "band": "B1",
+          "plmn": null,
+          "serviceStatus": "trial",
+          "spectrumPairs": [
+            {
+              "uplink": "1955–1960",
+              "downlink": "2145–2150",
+              "band": "B1"
+            }
+          ],
+          "recordOrder": 31,
+          "serviceOperator": "BTC",
+          "checkedAt": "2026-12-21",
+          "spectrumVerification": "official_document",
+          "spectrumNote": "Exhibit A lists 1955–1960 MHz uplink and 2145–2150 MHz downlink. The frequency pair falls within LTE band B1.",
+          "plmnVerification": "The certificate does not specify a DTC PLMN.",
+          "filingUrl": "https://fccprod.servicenowservices.com/icfs?id=ibfs_application_summary&number=SAT-MOD-20230207-00021",
+          "thesisValues": {
+            "uplink": null,
+            "downlink": null,
+            "band": null,
+            "plmn": null
+          },
+          "spectrumSources": [
+            {
+              "id": "fcc-bwa-testing-20261119",
+              "title": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+              "titleEn": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+              "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/5c8adddf3ba813107e089b0864e45aa2",
+              "publishedAt": "2026-11-19",
+              "checkedAt": "2026-12-21"
+            }
+          ],
+          "statusDetail": "SpaceX confirmed authorization to test with Botswana Telecommunications Corporation Limited under BOCRA reference BOCRA/9/3/1 II. The test start date was not specified.",
+          "statusSources": [
+            {
+              "id": "fcc-bwa-testing-20261119",
+              "title": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+              "titleEn": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+              "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/5c8adddf3ba813107e089b0864e45aa2",
+              "publishedAt": "2026-11-19",
+              "checkedAt": "2026-12-21"
+            }
+          ],
+          "sourceIds": [
+            "fcc-bwa-testing-20261119"
+          ],
+          "serviceStart": null,
+          "serviceStartPrecision": null,
+          "serviceStartType": null,
+          "statusAsOf": "2026-11-19",
+          "unresolved": [],
+          "pendingFccNoticeIds": [],
+          "pendingFccNotices": [],
+          "capabilities": {
+            "sms": "unknown",
+            "data": "unknown"
+          }
+        }
+      ],
+      "checkedAt": "2026-12-21",
+      "statusCheckedAt": "2026-12-21",
+      "spectrumAsOf": "2026-11-19",
+      "spectrumCheckedAt": "2026-12-21",
+      "spectrumSource": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+      "statusAsOf": "2026-11-19",
+      "additionalPartnerRefs": [],
+      "status": "trial",
+      "statusDetail": "BTC: SpaceX confirmed authorization to test with Botswana Telecommunications Corporation Limited under BOCRA reference BOCRA/9/3/1 II. The test start date was not specified.",
+      "statusSources": [
+        {
+          "id": "fcc-bwa-testing-20261119",
+          "title": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+          "titleEn": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+          "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/5c8adddf3ba813107e089b0864e45aa2",
+          "publishedAt": "2026-11-19",
+          "checkedAt": "2026-12-21"
+        }
+      ],
+      "statusSourceUrl": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/5c8adddf3ba813107e089b0864e45aa2"
+    },
+    {
+      "id": "HUN",
+      "name": "Hungary",
+      "nameEn": "Hungary",
+      "lat": 47.16,
+      "lon": 19.5,
+      "operators": [
+        {
+          "name": "One Hungary",
+          "uplink": "2545–2550",
+          "downlink": "2665–2670",
+          "band": "B7",
+          "plmn": null,
+          "serviceStatus": "trial",
+          "spectrumPairs": [
+            {
+              "uplink": "2545–2550",
+              "downlink": "2665–2670",
+              "band": "B7"
+            }
+          ],
+          "recordOrder": 32,
+          "serviceOperator": "One Hungary",
+          "checkedAt": "2026-12-21",
+          "spectrumVerification": "official_document",
+          "spectrumNote": "Exhibit A lists 2545–2550 MHz uplink and 2665–2670 MHz downlink. The frequency pair falls within LTE band B7.",
+          "plmnVerification": "The certificate does not specify a DTC PLMN.",
+          "filingUrl": "https://fccprod.servicenowservices.com/icfs?id=ibfs_application_summary&number=SAT-MOD-20230207-00021",
+          "thesisValues": {
+            "uplink": null,
+            "downlink": null,
+            "band": null,
+            "plmn": null
+          },
+          "spectrumSources": [
+            {
+              "id": "fcc-hun-testing-20261209",
+              "title": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+              "titleEn": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+              "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/a8aa05f5cf495310ade47d642f851c6a",
+              "publishedAt": "2026-12-09",
+              "checkedAt": "2026-12-21"
+            }
+          ],
+          "statusDetail": "SpaceX confirmed authorization to test with One Magyarország Zrt. under NMHH experimental licence 28414-2/2026. The test start date was not specified.",
+          "statusSources": [
+            {
+              "id": "fcc-hun-testing-20261209",
+              "title": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+              "titleEn": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+              "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/a8aa05f5cf495310ade47d642f851c6a",
+              "publishedAt": "2026-12-09",
+              "checkedAt": "2026-12-21"
+            }
+          ],
+          "sourceIds": [
+            "fcc-hun-testing-20261209"
+          ],
+          "serviceStart": null,
+          "serviceStartPrecision": null,
+          "serviceStartType": null,
+          "statusAsOf": "2026-12-09",
+          "unresolved": [],
+          "pendingFccNoticeIds": [],
+          "pendingFccNotices": [],
+          "capabilities": {
+            "sms": "unknown",
+            "data": "unknown"
+          }
+        }
+      ],
+      "checkedAt": "2026-12-21",
+      "statusCheckedAt": "2026-12-21",
+      "spectrumAsOf": "2026-12-09",
+      "spectrumCheckedAt": "2026-12-21",
+      "spectrumSource": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+      "statusAsOf": "2026-12-09",
+      "additionalPartnerRefs": [],
+      "status": "trial",
+      "statusDetail": "One Hungary: SpaceX confirmed authorization to test with One Magyarország Zrt. under NMHH experimental licence 28414-2/2026. The test start date was not specified.",
+      "statusSources": [
+        {
+          "id": "fcc-hun-testing-20261209",
+          "title": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+          "titleEn": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+          "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/a8aa05f5cf495310ade47d642f851c6a",
+          "publishedAt": "2026-12-09",
+          "checkedAt": "2026-12-21"
+        }
+      ],
+      "statusSourceUrl": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/a8aa05f5cf495310ade47d642f851c6a"
+    },
+    {
       "id": "ESP",
       "name": "Spain",
       "nameEn": "Spain",
@@ -3718,7 +3902,7 @@
               "band": "B7"
             }
           ],
-          "recordOrder": 31
+          "recordOrder": 33
         }
       ],
       "status": "emergency",
@@ -3824,7 +4008,7 @@
               "band": "B25"
             }
           ],
-          "recordOrder": 32
+          "recordOrder": 34
         }
       ],
       "status": "emergency",
@@ -3879,7 +4063,7 @@
               "band": "B2"
             }
           ],
-          "recordOrder": 33,
+          "recordOrder": 35,
           "serviceOperator": "Movistar",
           "checkedAt": "2026-11-17",
           "spectrumVerification": "updated_table",
@@ -5056,6 +5240,22 @@
       "url": "https://carrierexplode.com/ios/carriers/Entel_pe/73.0/modem",
       "publishedAt": null,
       "checkedAt": "2026-11-17"
+    },
+    "fcc-bwa-testing-20261119": {
+      "id": "fcc-bwa-testing-20261119",
+      "title": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+      "titleEn": "SpaceX Section 1.65 testing certification for Botswana (Exhibit A)",
+      "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/5c8adddf3ba813107e089b0864e45aa2",
+      "publishedAt": "2026-11-19",
+      "checkedAt": "2026-12-21"
+    },
+    "fcc-hun-testing-20261209": {
+      "id": "fcc-hun-testing-20261209",
+      "title": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+      "titleEn": "SpaceX Section 1.65 testing certification for Hungary (Exhibit A)",
+      "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/a8aa05f5cf495310ade47d642f851c6a",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-21"
     }
   },
   "additionalPartners": [
@@ -5562,13 +5762,13 @@
     }
   ],
   "definitions": {
-    "countryStatus": "Aggregates reviewed original and additional operators; available means at least one commercial customer service, trial includes a public trial, and announced does not imply launch.",
+    "countryStatus": "Country status reflects the reviewed operators. Trial includes authorized testing with no confirmed start date.",
     "serviceStatus": "Per-operator commercial / trial / announced / emergency / unknown. Historical emergency deployment is retained separately.",
     "serviceStart": "Confirmed customer-service start with day/month/quarter precision; null means the actual start was not established. Public trial starts are explicitly typed.",
     "statusAsOf": "Most recent publication date among the cited sources; not the review date or service start. Each source retains its own publication date, including null for undated pages.",
     "checkedAt": "Date this evidence snapshot was reviewed; not a source publication date.",
-    "spectrumVerification": "updated_table: approved Table 3.5, supplemented by linked filing and PLMN records.",
-    "additionalPartners": "Other partnership announcements outside the 34 spectrum records.",
+    "spectrumVerification": "updated_table uses Table 3.5 and linked records. official_document identifies frequencies verified in a regulatory document.",
+    "additionalPartners": "Other partnership announcements outside the spectrum records.",
     "capabilities": "SMS, selected app data, native voice, live app voice, video calls and recorded voice notes are separate capabilities."
   },
   "limitations": [
